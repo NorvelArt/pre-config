@@ -1,0 +1,29 @@
+Just a script
+
+#!/bin/bash
+
+##update padrão##
+
+sudo apt update && sudo apt upgrade
+
+##instalar apps##
+
+sudo apt install git neofetch vlc default-jre
+sudo wget -NP /downloads https://cdn.akamai.steamstatic.com/client/installer/steam.deb
+sudo wget -NP /downloads https://discord.com/api/download?platform=linux
+sudo wget -NP /downloads https://github.com/obsidianmd/obsidian-releases/releases/download/v1.8.10/obsidian_1.8.10_amd64.deb
+cd /downloads
+sudo dpkg -i steam_latest.deb
+sudo dpkg -i discord-0.0.103.deb
+sudo dpkg -i obsidian_1.8.10_amd64.deb
+cd
+
+##instalar o wine##
+
+sudo dpkg --add-architecture i386
+cat /etc/os-release ##anota o que aparecer aqui##
+sudo mkdir -pm755 /etc/apt/keyrings
+wget -O - https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/jammy/winehq-jammy.sources
+sudo apt update && sudo apt upgrade
+sudo apt install --install-recommends winehq-stable
